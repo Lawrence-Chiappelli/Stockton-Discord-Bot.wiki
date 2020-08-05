@@ -9,11 +9,11 @@ Here, we will: create the necessary accounts to generate the bot token, copy and
 ### You must have the following things ready.
 - **A Discord account** | https://discordapp.com/
 - **A Disord server** | https://support.discordapp.com/hc/en-us/articles/204849977-How-do-I-create-a-server-
-  You can create your own or use someone else's.
+  | You can create your own or use someone else's.
 - **A Discord Developer account** | https://discordapp.com/login?redirect_to=%2Fdevelopers
-  Here, you'll generate the bot profile and bot token.
+  | Here, you'll generate the bot profile and bot token.
 - **PyCharm** | https://www.jetbrains.com/pycharm/download/#section=windows
-  For now, you will host the bot locally on your own machine. If you know what you're doing, any other IDE or hosting service will work.
+  | For now, you will host the bot locally on your own machine. If you know what you're doing, any other IDE or hosting service will work.
 
 
 ### Invite the bot
@@ -67,12 +67,52 @@ However, I **strongly recommend** completing the following server checklist befo
 - `#landing` - used for the authentication panel, that can be sent out by entering `!auth`
 - `#bot-commands` - is exclusive to some commands, and may be used for updates or error feedback
 - `#game-lab-availability` - is used for live/dynamic gaming lab PC usage updates
+- `#help-directory` - used for the visual contact information cards used as embeds
+- `#game-selection`- download the necessary emojis under releases to use this
+- `#event-subscriptions` - used for temporary and/or permanent events- this feature is subject to deprecation
+
+### 2 - Download these emojis here and upload them to the server with the following names:
+
+- ``
+- ``
+- ``
+- ``
+- ``
+- ``
+- ``
+- ``
+
+Optional- the following game channels are used for the `@Game Manager` contact info panels:
+
+- `#overwatch`
+- `#valorant`
+- `#hearthstone`
+- `#league-of-legends`
+- `#fifa`
+- `#rocket-league`
+- `#fortnite`
+- `#smash-brothers-ultimate`
 
 *These are case sensitive. Characters must be exact.*
 
-### 2 - Create the following roles:
+### 2 - Create the following roles, any color of your choice:
 
 - 'Auth-ed` - name it as exactly written. The authentication panel gives out this role to people who react to its checkmark.
+- `Game Manager` - used for the individual game channels as mentioned above
+- `Tuesday Gamenight` - at the time of writing this, currently the only supported event
+- `FIFA`
+- `Hearthstone`
+- `Fortnite`
+- `Overwatch`
+- `Rocket League`
+- `Valorant`
+- `Smash Brothers Ultimate`
+- `League of Legends`
+- `Apex Legends`
+- `CS:GO`
+- `Minecraft`
+
+*You may notice that some of these roles are also missing game channels. This is because only a handful of games are supported by Stockton in an official capacity. Thus, not every game will have a game manager.*
 
 ### 3 - Have your environment variables for the following.
 
