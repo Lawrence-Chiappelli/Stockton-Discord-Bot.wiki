@@ -62,7 +62,9 @@ However, I **strongly recommend** completing the following server checklist befo
 
 ## Server Checklist
 
-### 1 - Have the following channels created in your server:
+### 1 - Channels
+
+Have the following channels created in your server:
 
 - `#landing` - used for the authentication panel, that can be sent out by entering `!auth`
 - `#bot-commands` - is exclusive to some commands, and may be used for updates or error feedback
@@ -71,16 +73,25 @@ However, I **strongly recommend** completing the following server checklist befo
 - `#game-selection`- download the necessary emojis under releases to use this
 - `#event-subscriptions` - used for temporary and/or permanent events- this feature is subject to deprecation
 
-### 2 - Download these emojis here and upload them to the server with the following names:
+### 2 - Emojis
 
-- ``
-- ``
-- ``
-- ``
-- ``
-- ``
-- ``
-- ``
+Download the custom emojis used by the server [here](https://github.com/Lawrence-Chiappelli/Stockton-Discord-Bot/releases) and upload them to your server with the following names:
+
+- `RocketLeague`
+- `FIFA`
+- `Hearthstone`
+- `LeagueofLegends`
+- `SmashBrothersUltimate`
+- `Minecraft`
+- `TeamfightTactics`
+- `Runeterra`
+- `ApexLegends`
+- `Overwatch`
+- `Valorant`
+- `CSGO`
+- `Fortnite`
+
+*Exact case is required*
 
 Optional- the following game channels are used for the `@Game Manager` contact info panels:
 
@@ -95,7 +106,9 @@ Optional- the following game channels are used for the `@Game Manager` contact i
 
 *These are case sensitive. Characters must be exact.*
 
-### 2 - Create the following roles, any color of your choice:
+### 3 - Roles
+
+Create the following roles, any color of your choice:
 
 - 'Auth-ed` - name it as exactly written. The authentication panel gives out this role to people who react to its checkmark.
 - `Game Manager` - used for the individual game channels as mentioned above
@@ -114,26 +127,56 @@ Optional- the following game channels are used for the `@Game Manager` contact i
 
 *You may notice that some of these roles are also missing game channels. This is because only a handful of games are supported by Stockton in an official capacity. Thus, not every game will have a game manager.*
 
-### 3 - Have your environment variables for the following.
+### 4 - API tokens
 
+Regarding the topic of using API tokens, you have 3 options:
+
+1) Disregard or comment out the functionality that's responsible for processing API data
+2) Create your own developer accounts and use your own generated API tokens
+3) Reach out to me for access to the API tokens
+
+The bot should work okay without API tokens. In the case that something doesn't work as intended, I would recommend adding the following environment variables as instructed in the next section.
+
+### 5 - Environment variables
+
+Have your environment variables for the following. Whether you input completely arbitrary or valid data is your decision.
+
+PyCharm environment variable setup instructions [here](https://stackoverflow.com/a/42708480).
+
+#### Discord
 - `TOKEN` - your bot's token
 
+#### Google Chrome webscraping
+- `GOOGLE_CHROME_BIN` - `/app/.apt/usr/bin/google-chrome-stable` - used for web scraping
+- `CHROME_EXE_PATH` - `/app/.chromedriver/bin/chromedriver` - used for web scraping
+- `DROPBOX-API-TOKEN` - this is the sensitive JSON file used to access the Google Sheets API. If you create your own Google Developer account, you can just put the JSON file in your root directory.
+- `DROPBOX-PATH-CREDS` - I put the path to my JSON credentials in the root of dropbox folder, as such: `/credentials.json`
+
+#### Twitter
+
 Note: If you choose *not* to work on the Twitter feed, you can enter completely arbitrary numbers for the following:
+
 - `ID-TWITTER-STOCKTON-ESPORTS` - you can obtain any Twitter user ID from [this website](https://tweeterid.com/)
 - `TWITTER-API-KEY` - submit an application for access to the Twitter API [here](https://developer.twitter.com/en/apply-for-access)
 - `TWITTER-API-KEY-SECRET` - Submitting an application is super easy- just know your rate limits
 - `TWITTER-ACCESS-TOKEN` - and be transparent about your intentions.
-- `TWITTER-ACCESS-TOKEN-SECRET`
+- `TWITTER-ACCESS-TOKEN-SECRET` - Just an additional set of access tokens.
 
-PyCharm environment variable setup instructions [here](https://stackoverflow.com/a/42708480).
+### 6 - Finally
 
-### 4 - Finally
-
-Type `!help` for a list of available commands. 
+Type `!help` for a list of available commands.
 
 ## Contributor instructions
 
-I would recommend using environment variables for your bot's protection. Should your bot token be exposed in plain-text, attackers can maliciously alter your bot. You will want to use Python's `os` library to safely encrypt your token. Refer to `bot.py` for the syntax.
+### The Google Sheets config file
+
+This bot queries customizable information used in a Google Sheets document. For access to this document, please contact me or browse the Discord server's #help-directory for more information.
+
+Granted, you can completely omit the use of a config file and hard code your data. But if you'd like to reference my current setup, you're more than welcome to contact me and take a look.
+
+### Other
+
+To emphasize: I would recommend using environment variables for your bot's protection. Should your bot token be exposed in plain-text, attackers can maliciously alter your bot. You will want to use Python's `os` library to safely encrypt your token. Refer to `bot.py` for the syntax.
 
 For changes that you make, please commit your changes in a separate branch. When you are finished with your code and have fully tested every test case, create a ```pull request``` to merge it with the master branch. Since Heroku runs off of the master branch, any final changes you made will be reviewed by me or potentially any future admins.
 
